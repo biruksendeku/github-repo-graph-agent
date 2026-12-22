@@ -1,9 +1,5 @@
 from src.app import agent
-
-
-class BadRequestError(Exception):
-    pass
-
+from src.errors import BadRequestError
 
 try:
     result = agent.run(
