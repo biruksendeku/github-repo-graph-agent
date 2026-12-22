@@ -12,7 +12,10 @@ model = LiteLLMModel(
 agent = CodeAgent(tools=[DuckDuckGoSearchTool()], model=model)
 
 try:
-    result = agent.run("Fetch the repo and generate a graph")
+    result = agent.run(
+        "Fetch the top 10 contributors for 'huggingface/smolagents' "
+        "and create a bar graph of their contributions."
+    )
 
 except BadRequestError as err:
     print(f"Bad Request Error: {err}")
