@@ -1,4 +1,4 @@
-from app import agent
+from src.app import agent
 
 
 class BadRequestError(Exception):
