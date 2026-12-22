@@ -1,5 +1,7 @@
-from smolagents import tool
+from smolagents import tool, DuckDuckGoSearchTool
 import requests
+
+search_tool = DuckDuckGoSearchTool()
 
 
 @tool
