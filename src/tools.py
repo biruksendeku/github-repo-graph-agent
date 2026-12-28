@@ -18,4 +18,4 @@ def fetch_contributors(repo: str) -> list:
     url = f"https://api.github.com/repos/{repo}/contributors"
     resp = requests.get(url, timeout=10)
     resp.raise_for_status()
-    return [(c["login"], c["contributions"]) for c in resp.json()[:20]]
+    return [(c["login"], c["contributions"]) for c in resp.json()[:10]]
