@@ -7,7 +7,7 @@ GITHUB_TIMEOUT_SECONDS = 10
 
 
 @tool
-def fetch_contributors(repo: str) -> list:
+def fetch_contributors(repo: str) -> list[tuple[str, int]]:
     """Fetch contributors for a GitHub repository.
     Args:
         repo: Repository in 'owner/name' format.
