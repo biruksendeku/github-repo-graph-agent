@@ -3,6 +3,7 @@ import requests
 from .errors import BadRequestError
 
 search_tool = DuckDuckGoSearchTool()
+GITHUB_TIMEOUT_SECONDS = 10
 
 
 @tool
@@ -16,6 +17,6 @@ def fetch_contributors(repo: str) -> list:
         raise BadRequestError("Repository must use 'owner/name' format")
 
     url = f"https://api.github.com/repos/{repo}/contributors"
-    resp = requests.get(url, timeout=10)
+    resp = requests.get(url, timeout=GITHUB_TIMEOUT_SECONDS)
     resp.raise_for_status()
     return [(c["login"], c["contributions"]) for c in resp.json()[:10]]
